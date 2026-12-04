@@ -81,6 +81,27 @@
       #backdrop {
         transition: opacity 0.25s ease;
       }
+
+      .canvas-reveal {
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        transition: max-height 0.45s ease, opacity 0.35s ease;
+      }
+      .canvas-reveal.shown {
+        max-height: 700px;
+        opacity: 1;
+      }
+      .sol-reveal {
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        transition: max-height 0.45s ease, opacity 0.35s ease;
+      }
+      .sol-reveal.shown {
+        max-height: 600px;
+        opacity: 1;
+      }
     </style>
   </head>
   <body
@@ -112,6 +133,15 @@
         <button class="tab active" data-tab="s1">① 方程式と点の集合</button>
         <button class="tab" data-tab="s2">② 円は関数？</button>
         <button class="tab" data-tab="s3">③ 平行移動</button>
+        <div class="mt-3 border-t border-[#C8D5EA] pt-3">
+          <span class="text-xs text-[#5A6B85] px-2 pb-1 block">練習問題</span>
+          <button class="tab" data-tab="s4">練習問題 ①</button>
+          <button class="tab" data-tab="s5">練習問題 ②</button>
+          <button class="tab" data-tab="s6">練習問題 ③</button>
+          <button class="tab" data-tab="s7">練習問題 ④</button>
+          <button class="tab" data-tab="s8">練習問題 ⑤</button>
+          <button class="tab" data-tab="s9">練習問題 ⑥</button>
+        </div>
       </nav>
     </aside>
 
@@ -315,8 +345,245 @@
             </button>
           </div>
         </section>
+
+        <!-- 練習問題① -->
+        <section id="s4">
+          <div class="bg-white rounded-2xl shadow-md border border-[#E2E8F3] overflow-hidden">
+            <!-- Card header with problem number badge -->
+            <div class="bg-[#F0F4FF] border-b border-[#E2E8F3] px-6 py-4 flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#2563EB] text-white text-base font-bold flex items-center justify-center">1</span>
+              <p class="text-sm lg:text-base font-semibold text-[#1B2D4F] leading-relaxed pt-1">
+                円 <span class="eq">(x+2)²+(y−5)²=18</span> の中心と半径を求めよ。
+              </p>
+            </div>
+            <!-- Card body -->
+            <div class="px-6 py-5">
+              <!-- Canvas reveal area -->
+              <div id="canvas-wrap4" class="canvas-reveal mb-4">
+                <div class="flex justify-center pb-2">
+                  <canvas id="c4" class="border border-[#C8D5EA] rounded-xl bg-white shadow-sm"></canvas>
+                </div>
+              </div>
+              <div id="sol-reveal4" class="sol-reveal mb-4">
+                <div class="bg-[#F0F4FF] rounded-xl p-4 text-sm lg:text-base space-y-2 text-[#1B2D4F] leading-relaxed">
+                  <p>標準形 <span class="eq">(x−a)²+(y−b)²=r²</span> と見比べると、</p>
+                  <p class="pl-4"><span class="eq">a = −2,　b = 5,　r² = 18</span></p>
+                  <p>半径は <span class="eq">r = √18 = √(9×2) = 3√2</span></p>
+                  <p class="font-bold text-[#2563EB] mt-2">答：中心 <span class="eq">(−2, 5)</span>、半径 <span class="eq">3√2</span></p>
+                </div>
+              </div>
+              <!-- Buttons -->
+              <div class="flex gap-3">
+                <button id="fig-btn4"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl border-2 border-[#2563EB] text-[#2563EB] bg-white font-semibold cursor-pointer hover:bg-[#EEF4FF] transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  図を見る
+                </button>
+                <button id="ans-btn4"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                  解答を見る
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 練習問題② -->
+        <section id="s5">
+          <div class="bg-white rounded-2xl shadow-md border border-[#E2E8F3] overflow-hidden">
+            <div class="bg-[#F0F4FF] border-b border-[#E2E8F3] px-6 py-4 flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#2563EB] text-white text-base font-bold flex items-center justify-center">2</span>
+              <p class="text-sm lg:text-base font-semibold text-[#1B2D4F] leading-relaxed pt-1">
+                中心 <span class="eq">(2, 1)</span> で、点 <span class="eq">(5, 5)</span> を通る円の方程式を求めよ。
+              </p>
+            </div>
+            <div class="px-6 py-5">
+              <div id="canvas-wrap5" class="canvas-reveal mb-4">
+                <div class="flex justify-center pb-2">
+                  <canvas id="c5" class="border border-[#C8D5EA] rounded-xl bg-white shadow-sm"></canvas>
+                </div>
+              </div>
+              <div id="sol-reveal5" class="sol-reveal mb-4">
+                <div class="bg-[#F0F4FF] rounded-xl p-4 text-sm lg:text-base space-y-2 text-[#1B2D4F] leading-relaxed">
+                  <p>半径 <span class="eq">r</span> は、中心 <span class="eq">(2, 1)</span> から点 <span class="eq">(5, 5)</span> までの距離。</p>
+                  <p class="pl-4"><span class="eq">r² = (5−2)² + (5−1)² = 3² + 4² = 9 + 16 = 25</span></p>
+                  <p class="font-bold text-[#2563EB] mt-2">答：<span class="eq">(x−2)²+(y−1)²=25</span></p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <button id="fig-btn5"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl border-2 border-[#2563EB] text-[#2563EB] bg-white font-semibold cursor-pointer hover:bg-[#EEF4FF] transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  図を見る
+                </button>
+                <button id="ans-btn5"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                  解答を見る
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 練習問題③ -->
+        <section id="s6">
+          <div class="bg-white rounded-2xl shadow-md border border-[#E2E8F3] overflow-hidden">
+            <div class="bg-[#F0F4FF] border-b border-[#E2E8F3] px-6 py-4 flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#2563EB] text-white text-base font-bold flex items-center justify-center">3</span>
+              <p class="text-sm lg:text-base font-semibold text-[#1B2D4F] leading-relaxed pt-1">
+                2点 <span class="eq">A(1, −2)</span>、<span class="eq">B(7, 6)</span> を直径の両端とする円の方程式を求めよ。
+              </p>
+            </div>
+            <div class="px-6 py-5">
+              <div id="canvas-wrap6" class="canvas-reveal mb-4">
+                <div class="flex justify-center pb-2">
+                  <canvas id="c6" class="border border-[#C8D5EA] rounded-xl bg-white shadow-sm"></canvas>
+                </div>
+              </div>
+              <div id="sol-reveal6" class="sol-reveal mb-4">
+                <div class="bg-[#F0F4FF] rounded-xl p-4 text-sm lg:text-base space-y-2 text-[#1B2D4F] leading-relaxed">
+                  <p>直径の両端の中点が中心になるので、</p>
+                  <p class="pl-4"><span class="eq">中心 = ((1+7)/2,　(−2+6)/2) = (4, 2)</span></p>
+                  <p><span class="eq">r² = (4−1)² + (2−(−2))² = 3² + 4² = 25</span></p>
+                  <p class="font-bold text-[#2563EB] mt-2">答：<span class="eq">(x−4)²+(y−2)²=25</span></p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <button id="fig-btn6"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl border-2 border-[#2563EB] text-[#2563EB] bg-white font-semibold cursor-pointer hover:bg-[#EEF4FF] transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  図を見る
+                </button>
+                <button id="ans-btn6"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                  解答を見る
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 練習問題④ -->
+        <section id="s7">
+          <div class="bg-white rounded-2xl shadow-md border border-[#E2E8F3] overflow-hidden">
+            <div class="bg-[#F0F4FF] border-b border-[#E2E8F3] px-6 py-4 flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#2563EB] text-white text-base font-bold flex items-center justify-center">4</span>
+              <p class="text-sm lg:text-base font-semibold text-[#1B2D4F] leading-relaxed pt-1">
+                中心 <span class="eq">(−3, 2)</span> で、<span class="eq">x</span>軸に接する円の方程式を求めよ。
+              </p>
+            </div>
+            <div class="px-6 py-5">
+              <div id="canvas-wrap7" class="canvas-reveal mb-4">
+                <div class="flex justify-center pb-2">
+                  <canvas id="c7" class="border border-[#C8D5EA] rounded-xl bg-white shadow-sm"></canvas>
+                </div>
+              </div>
+              <div id="sol-reveal7" class="sol-reveal mb-4">
+                <div class="bg-[#F0F4FF] rounded-xl p-4 text-sm lg:text-base space-y-2 text-[#1B2D4F] leading-relaxed">
+                  <p><span class="eq">x</span>軸に接する円の半径 ＝ 中心の <span class="eq">y</span> 座標の絶対値。</p>
+                  <p class="pl-4"><span class="eq">r = |2| = 2</span></p>
+                  <p class="font-bold text-[#2563EB] mt-2">答：<span class="eq">(x+3)²+(y−2)²=4</span></p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <button id="fig-btn7"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl border-2 border-[#2563EB] text-[#2563EB] bg-white font-semibold cursor-pointer hover:bg-[#EEF4FF] transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  図を見る
+                </button>
+                <button id="ans-btn7"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                  解答を見る
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 練習問題⑤ -->
+        <section id="s8">
+          <div class="bg-white rounded-2xl shadow-md border border-[#E2E8F3] overflow-hidden">
+            <div class="bg-[#F0F4FF] border-b border-[#E2E8F3] px-6 py-4 flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#2563EB] text-white text-base font-bold flex items-center justify-center">5</span>
+              <p class="text-sm lg:text-base font-semibold text-[#1B2D4F] leading-relaxed pt-1">
+                点 <span class="eq">(4, 2)</span> を通り、<span class="eq">x</span>軸と<span class="eq">y</span>軸の両方に接する円の方程式を求めよ。
+              </p>
+            </div>
+            <div class="px-6 py-5">
+              <div id="canvas-wrap8" class="canvas-reveal mb-4">
+                <div class="flex justify-center pb-2">
+                  <canvas id="c8" class="border border-[#C8D5EA] rounded-xl bg-white shadow-sm"></canvas>
+                </div>
+              </div>
+              <div id="sol-reveal8" class="sol-reveal mb-4">
+                <div class="bg-[#F0F4FF] rounded-xl p-4 text-sm lg:text-base space-y-2 text-[#1B2D4F] leading-relaxed">
+                  <p>両軸に接する → 中心を第1象限で <span class="eq">(r, r)</span> とおく。</p>
+                  <p class="pl-4"><span class="eq">(4−r)² + (2−r)² = r²　→　r²−12r+20=0</span></p>
+                  <p class="pl-4"><span class="eq">(r−2)(r−10) = 0　→　r = 2 または r = 10</span></p>
+                  <p class="font-bold text-[#2563EB] mt-2">答：<span class="eq">(x−2)²+(y−2)²=4</span>　と　<span class="eq">(x−10)²+(y−10)²=100</span></p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <button id="fig-btn8"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl border-2 border-[#2563EB] text-[#2563EB] bg-white font-semibold cursor-pointer hover:bg-[#EEF4FF] transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  図を見る
+                </button>
+                <button id="ans-btn8"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                  解答を見る
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 練習問題⑥ -->
+        <section id="s9">
+          <div class="bg-white rounded-2xl shadow-md border border-[#E2E8F3] overflow-hidden">
+            <div class="bg-[#F0F4FF] border-b border-[#E2E8F3] px-6 py-4 flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#2563EB] text-white text-base font-bold flex items-center justify-center">6</span>
+              <p class="text-sm lg:text-base font-semibold text-[#1B2D4F] leading-relaxed pt-1">
+                点 <span class="eq">(1, 1)</span> を通り、<span class="eq">y</span>軸に接し、中心が直線 <span class="eq">y=2x</span> 上にある円の方程式を求めよ。
+              </p>
+            </div>
+            <div class="px-6 py-5">
+              <div id="canvas-wrap9" class="canvas-reveal mb-4">
+                <div class="flex justify-center pb-2">
+                  <canvas id="c9" class="border border-[#C8D5EA] rounded-xl bg-white shadow-sm"></canvas>
+                </div>
+              </div>
+              <div id="sol-reveal9" class="sol-reveal mb-4">
+                <div class="bg-[#F0F4FF] rounded-xl p-4 text-sm lg:text-base space-y-2 text-[#1B2D4F] leading-relaxed">
+                  <p>中心を <span class="eq">(t, 2t)</span> とおく。<span class="eq">y</span>軸に接するので半径 <span class="eq">= |t|</span>。</p>
+                  <p class="pl-4"><span class="eq">(1−t)² + (1−2t)² = t²　→　2t²−3t+1=0</span></p>
+                  <p class="pl-4"><span class="eq">(2t−1)(t−1) = 0　→　t = 1 または t = 1/2</span></p>
+                  <p class="font-bold text-[#2563EB] mt-2">答：<span class="eq">(x−1)²+(y−2)²=1</span>　と　<span class="eq">(x−1/2)²+(y−1)²=1/4</span></p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <button id="fig-btn9"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl border-2 border-[#2563EB] text-[#2563EB] bg-white font-semibold cursor-pointer hover:bg-[#EEF4FF] transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  図を見る
+                </button>
+                <button id="ans-btn9"
+                  class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                  解答を見る
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
+
 
     <script>
       (() => {
@@ -816,20 +1083,311 @@
           update3();
         };
 
+        // ---------- 練習問題①：(x+2)²+(y-5)²=18 ----------
+        const P4 = makePlane(document.getElementById('c4'), -8, 4, -1, 11);
+        function draw4() {
+          P4.grid();
+          const c = P4.ctx;
+          // 円
+          c.beginPath();
+          c.arc(P4.sx(-2), P4.sy(5), P4.unit() * Math.sqrt(18), 0, Math.PI * 2);
+          c.strokeStyle = '#2563EB';
+          c.lineWidth = 2.5;
+          c.stroke();
+          // 中心点
+          dot(c, P4.sx(-2), P4.sy(5), 5, '#2563EB');
+          txtBg(c, '中心 (−2, 5)', P4.sx(-2) + 10, P4.sy(5) - 8, { base: 'bottom' });
+          if (solShown[4]) {
+            // 半径線（オレンジ）
+            const rx = P4.sx(-2 + Math.sqrt(18)), cy4 = P4.sy(5);
+            c.strokeStyle = '#D97706'; c.lineWidth = 2;
+            c.beginPath(); c.moveTo(P4.sx(-2), cy4); c.lineTo(rx, cy4); c.stroke();
+            txtBg(c, 'r = 3√2', (P4.sx(-2) + rx) / 2, cy4 + 10,
+              { align: 'center', base: 'top', fg: '#D97706' });
+          }
+        }
+
+        // ---------- 練習問題②：中心(2,1)、点(5,5)を通る ----------
+        const P5 = makePlane(document.getElementById('c5'), -5, 9, -6, 8);
+        function draw5() {
+          P5.grid();
+          const c = P5.ctx;
+          // 円
+          c.beginPath();
+          c.arc(P5.sx(2), P5.sy(1), P5.unit() * 5, 0, Math.PI * 2);
+          c.strokeStyle = '#2563EB';
+          c.lineWidth = 2.5;
+          c.stroke();
+          // 中心点（青）
+          dot(c, P5.sx(2), P5.sy(1), 5, '#2563EB');
+          // 通過点(5,5)（赤）
+          dot(c, P5.sx(5), P5.sy(5), 5, '#C8102E');
+          txtBg(c, '中心 (2, 1)', P5.sx(2) + 10, P5.sy(1) - 8, { base: 'bottom' });
+          txtBg(c, '(5, 5)', P5.sx(5) + 8, P5.sy(5) - 8, { base: 'bottom', fg: '#C8102E' });
+          if (solShown[5]) {
+            // 中心→通過点の線（オレンジ）
+            c.strokeStyle = '#D97706'; c.lineWidth = 2;
+            c.beginPath(); c.moveTo(P5.sx(2), P5.sy(1)); c.lineTo(P5.sx(5), P5.sy(5)); c.stroke();
+            txtBg(c, 'r²=3²+4²=25', P5.sx(3.5), P5.sy(3) - 10,
+              { align: 'center', base: 'bottom', fg: '#D97706' });
+          }
+        }
+
+        // ---------- 練習問題③：A(1,-2)、B(7,6)を直径の両端 ----------
+        const P6 = makePlane(document.getElementById('c6'), -2, 12, -5, 10);
+        function draw6() {
+          P6.grid();
+          const c = P6.ctx;
+          // 円
+          c.beginPath();
+          c.arc(P6.sx(4), P6.sy(2), P6.unit() * 5, 0, Math.PI * 2);
+          c.strokeStyle = '#2563EB';
+          c.lineWidth = 2.5;
+          c.stroke();
+          // 中心点（青）
+          dot(c, P6.sx(4), P6.sy(2), 5, '#2563EB');
+          dot(c, P6.sx(1), P6.sy(-2), 5, '#C8102E');
+          dot(c, P6.sx(7), P6.sy(6), 5, '#C8102E');
+          txtBg(c, '中心 (4, 2)', P6.sx(4) + 10, P6.sy(2) - 8, { base: 'bottom' });
+          txtBg(c, 'A(1, −2)', P6.sx(1) - 8, P6.sy(-2) + 6, { align: 'right', base: 'top', fg: '#C8102E' });
+          txtBg(c, 'B(7, 6)', P6.sx(7) + 8, P6.sy(6) - 8, { base: 'bottom', fg: '#C8102E' });
+          if (solShown[6]) {
+            // 直径線 A-B（オレンジ）
+            c.strokeStyle = '#D97706'; c.lineWidth = 2;
+            c.beginPath(); c.moveTo(P6.sx(1), P6.sy(-2)); c.lineTo(P6.sx(7), P6.sy(6)); c.stroke();
+            txtBg(c, '直径', P6.sx(4), P6.sy(2) + 14,
+              { align: 'center', base: 'top', fg: '#D97706' });
+          }
+        }
+
+        // ---------- 練習問題④：中心(-3,2)でx軸に接する ----------
+        const P7 = makePlane(document.getElementById('c7'), -7, 3, -1, 6);
+        function draw7() {
+          P7.grid();
+          const c = P7.ctx;
+          // 円
+          c.beginPath();
+          c.arc(P7.sx(-3), P7.sy(2), P7.unit() * 2, 0, Math.PI * 2);
+          c.strokeStyle = '#2563EB';
+          c.lineWidth = 2.5;
+          c.stroke();
+          dot(c, P7.sx(-3), P7.sy(2), 5, '#2563EB');
+          dot(c, P7.sx(-3), P7.sy(0), 5, '#C8102E');
+          txtBg(c, '中心 (−3, 2)', P7.sx(-3) + 10, P7.sy(2) - 8, { base: 'bottom' });
+          txtBg(c, '接点 (−3, 0)', P7.sx(-3) + 8, P7.sy(0) + 6, { base: 'top', fg: '#C8102E' });
+          if (solShown[7]) {
+            // 中心→接点の垂線（オレンジ）
+            c.strokeStyle = '#D97706'; c.lineWidth = 2;
+            c.beginPath(); c.moveTo(P7.sx(-3), P7.sy(2)); c.lineTo(P7.sx(-3), P7.sy(0)); c.stroke();
+            txtBg(c, 'r = 2', P7.sx(-3) + 10, P7.sy(1),
+              { align: 'left', base: 'middle', fg: '#D97706' });
+          }
+        }
+
+        // ---------- 練習問題⑤：x軸とy軸に接し点(4,2)を通る ----------
+        const P8 = makePlane(document.getElementById('c8'), -3, 23, -3, 23);
+        function draw8() {
+          P8.grid();
+          const c = P8.ctx;
+          // 小さい円：中心(2,2) r=2
+          c.beginPath();
+          c.arc(P8.sx(2), P8.sy(2), P8.unit() * 2, 0, Math.PI * 2);
+          c.strokeStyle = '#2563EB';
+          c.lineWidth = 2.5;
+          c.stroke();
+          // 大きい円：中心(10,10) r=10
+          c.beginPath();
+          c.arc(P8.sx(10), P8.sy(10), P8.unit() * 10, 0, Math.PI * 2);
+          c.strokeStyle = '#2563EB';
+          c.lineWidth = 2;
+          c.globalAlpha = 0.6;
+          c.stroke();
+          c.globalAlpha = 1;
+          // 通過点(4,2)（赤）
+          dot(c, P8.sx(4), P8.sy(2), 5, '#C8102E');
+          dot(c, P8.sx(2), P8.sy(2), 5, '#2563EB');
+          dot(c, P8.sx(10), P8.sy(10), 5, '#2563EB');
+          txtBg(c, '(4, 2)', P8.sx(4) + 8, P8.sy(2) + 6, { base: 'top', fg: '#C8102E' });
+          if (solShown[8]) {
+            txtBg(c, '① (2,2) r=2', P8.sx(2) + 8, P8.sy(2) - 8, { base: 'bottom', fg: '#D97706' });
+            txtBg(c, '② (10,10) r=10', P8.sx(10) + 8, P8.sy(10) - 8, { base: 'bottom', fg: '#D97706' });
+          } else {
+            txtBg(c, '(2, 2)', P8.sx(2) + 8, P8.sy(2) - 8, { base: 'bottom' });
+            txtBg(c, '(10, 10)', P8.sx(10) + 8, P8.sy(10) - 8, { base: 'bottom' });
+          }
+        }
+
+        // ---------- 練習問題⑥：y軸に接し、y=2x上に中心、(1,1)を通る ----------
+        const P9 = makePlane(document.getElementById('c9'), -2, 5, -1, 6);
+        function draw9() {
+          P9.grid();
+          const c = P9.ctx;
+          // 直線 y=2x（紫）
+          c.strokeStyle = '#7c3aed';
+          c.lineWidth = 1.5;
+          c.beginPath();
+          c.moveTo(P9.sx(-0.5), P9.sy(-1));
+          c.lineTo(P9.sx(3), P9.sy(6));
+          c.stroke();
+          // 円1：中心(1,2) r=1
+          c.beginPath();
+          c.arc(P9.sx(1), P9.sy(2), P9.unit() * 1, 0, Math.PI * 2);
+          c.strokeStyle = '#2563EB';
+          c.lineWidth = 2.5;
+          c.stroke();
+          // 円2：中心(0.5,1) r=0.5
+          c.beginPath();
+          c.arc(P9.sx(0.5), P9.sy(1), P9.unit() * 0.5, 0, Math.PI * 2);
+          c.strokeStyle = '#2563EB';
+          c.lineWidth = 2;
+          c.globalAlpha = 0.7;
+          c.stroke();
+          c.globalAlpha = 1;
+          // 通過点(1,1)（赤）
+          dot(c, P9.sx(1), P9.sy(1), 5, '#C8102E');
+          // 中心点（青）
+          dot(c, P9.sx(1), P9.sy(2), 5, '#2563EB');
+          dot(c, P9.sx(0.5), P9.sy(1), 5, '#2563EB');
+          dot(c, P9.sx(1), P9.sy(1), 5, '#C8102E');
+          dot(c, P9.sx(1), P9.sy(2), 5, '#2563EB');
+          dot(c, P9.sx(0.5), P9.sy(1), 5, '#2563EB');
+          txtBg(c, '(1, 1)', P9.sx(1) - 8, P9.sy(1) - 8, { align: 'right', base: 'bottom', fg: '#C8102E' });
+          txtBg(c, 'y=2x', P9.sx(2.5), P9.sy(5) + 6, { base: 'top', fg: '#7c3aed' });
+          if (solShown[9]) {
+            txtBg(c, '① 中心(1,2) r=1', P9.sx(1) + 8, P9.sy(2) - 8, { base: 'bottom', fg: '#D97706' });
+            txtBg(c, '② 中心(½,1) r=½', P9.sx(0.5) + 8, P9.sy(1) + 8, { base: 'top', fg: '#D97706' });
+          } else {
+            txtBg(c, '(1, 2)', P9.sx(1) + 8, P9.sy(2) - 8, { base: 'bottom' });
+            txtBg(c, '(½, 1)', P9.sx(0.5) + 8, P9.sy(1) + 6, { base: 'top' });
+          }
+        }
+
+        // ---------- 練習問題：図・解答（インライン展開） ----------
+        // Canvas に白背景付きラベルを描く共通ヘルパー
+        function txtBg(c, text, x, y, opts) {
+          const { align = 'left', base = 'middle', fg = '#1B2D4F', size = 12 } = opts || {};
+          c.font = `bold ${size}px sans-serif`;
+          c.textAlign = align; c.textBaseline = base;
+          const w = c.measureText(text).width;
+          const h = size + 2; const pad = 4;
+          let bx = align === 'center' ? x - w/2 - pad : align === 'right' ? x - w - pad : x - pad;
+          let by = base === 'top' ? y - pad : base === 'bottom' ? y - h - pad : y - h/2 - pad;
+          c.fillStyle = 'rgba(255,255,255,0.92)';
+          c.fillRect(bx, by, w + pad*2, h + pad*2);
+          c.fillStyle = fg; c.fillText(text, x, y);
+        }
+
+        const solData = {
+          4: {
+            num: 1,
+            title: '練習問題 ①',
+            html: `<p>標準形 <span class="eq">(x−a)²+(y−b)²=r²</span> と見比べると、</p>
+                   <p class="pl-4"><span class="eq">a = −2,　b = 5,　r² = 18</span></p>
+                   <p>半径は <span class="eq">r = √18 = √(9×2) = 3√2</span></p>
+                   <p class="mt-3 font-bold text-[#2563EB]">答：中心 <span class="eq">(−2, 5)</span>、半径 <span class="eq">3√2</span></p>`
+          },
+          5: {
+            num: 2,
+            title: '練習問題 ②',
+            html: `<p>半径 <span class="eq">r</span> は、中心 <span class="eq">(2, 1)</span> から点 <span class="eq">(5, 5)</span> までの距離。</p>
+                   <p class="pl-4"><span class="eq">r² = (5−2)² + (5−1)² = 3² + 4² = 9 + 16 = 25</span></p>
+                   <p>よって、</p>
+                   <p class="mt-3 font-bold text-[#2563EB]">答：<span class="eq">(x−2)²+(y−1)²=25</span></p>`
+          },
+          6: {
+            num: 3,
+            title: '練習問題 ③',
+            html: `<p>直径の両端の中点が中心になるので、</p>
+                   <p class="pl-4"><span class="eq">中心 = ((1+7)/2,　(−2+6)/2) = (4, 2)</span></p>
+                   <p>半径の2乗は中心から A までの距離の2乗：</p>
+                   <p class="pl-4"><span class="eq">r² = (4−1)² + (2−(−2))² = 3² + 4² = 9 + 16 = 25</span></p>
+                   <p class="mt-3 font-bold text-[#2563EB]">答：<span class="eq">(x−4)²+(y−2)²=25</span></p>`
+          },
+          7: {
+            num: 4,
+            title: '練習問題 ④',
+            html: `<p><span class="eq">x</span>軸に接する円の半径 ＝ 中心の <span class="eq">y</span> 座標の絶対値。</p>
+                   <p class="pl-4"><span class="eq">r = |2| = 2</span></p>
+                   <p class="mt-3 font-bold text-[#2563EB]">答：<span class="eq">(x+3)²+(y−2)²=4</span></p>`
+          },
+          8: {
+            num: 5,
+            title: '練習問題 ⑤',
+            html: `<p>両軸に接する円の中心は第1象限で <span class="eq">(r, r)</span> と置ける。</p>
+                   <p>点 <span class="eq">(4, 2)</span> を通るので：</p>
+                   <p class="pl-4"><span class="eq">(4−r)² + (2−r)² = r²</span></p>
+                   <p class="pl-4"><span class="eq">r² − 12r + 20 = 0</span></p>
+                   <p class="pl-4"><span class="eq">(r−2)(r−10) = 0　→　r = 2 または r = 10</span></p>
+                   <p class="mt-3 font-bold text-[#2563EB]">答：<span class="eq">(x−2)²+(y−2)²=4</span>　と　<span class="eq">(x−10)²+(y−10)²=100</span></p>`
+          },
+          9: {
+            num: 6,
+            title: '練習問題 ⑥',
+            html: `<p>中心を <span class="eq">(t, 2t)</span> とおく（直線 <span class="eq">y=2x</span> 上）。</p>
+                   <p><span class="eq">y</span>軸に接するので半径 <span class="eq">= |t|</span>。点 <span class="eq">(1, 1)</span> を通るから：</p>
+                   <p class="pl-4"><span class="eq">(1−t)² + (1−2t)² = t²</span></p>
+                   <p class="pl-4"><span class="eq">2t² − 3t + 1 = 0　→　t = 1 または t = 1/2</span></p>
+                   <p class="mt-3 font-bold text-[#2563EB]">答：<span class="eq">(x−1)²+(y−2)²=1</span>　と　<span class="eq">(x−1/2)²+(y−1)²=1/4</span></p>`
+          }
+        };
+
+        // 図の表示トグル
+        const figShown = {};
+        const solShown = {};
+        const drawFns = { 4: () => draw4(), 5: () => draw5(), 6: () => draw6(),
+                          7: () => draw7(), 8: () => draw8(), 9: () => draw9() };
+
+        function showFig(n) {
+          if (figShown[n]) return;
+          figShown[n] = true;
+          document.getElementById('canvas-wrap' + n).classList.add('shown');
+          const btn = document.getElementById('fig-btn' + n);
+          btn.innerHTML = btn.innerHTML.replace('図を見る', '図を隠す');
+          if (drawFns[n]) drawFns[n]();
+        }
+        function toggleFig(n) {
+          if (!figShown[n]) { showFig(n); return; }
+          figShown[n] = false;
+          document.getElementById('canvas-wrap' + n).classList.remove('shown');
+          const btn = document.getElementById('fig-btn' + n);
+          btn.innerHTML = btn.innerHTML.replace('図を隠す', '図を見る');
+        }
+        function toggleSol(n) {
+          // 解答を開くときは図も必ず表示
+          if (!solShown[n]) showFig(n);
+          solShown[n] = !solShown[n];
+          document.getElementById('sol-reveal' + n).classList.toggle('shown', solShown[n]);
+          const btn = document.getElementById('ans-btn' + n);
+          btn.innerHTML = btn.innerHTML.replace(
+            solShown[n] ? '解答を見る' : '解答を隠す',
+            solShown[n] ? '解答を隠す' : '解答を見る'
+          );
+          // canvas再描画（アノテーション on/off）
+          if (drawFns[n]) drawFns[n]();
+        }
+
+        // ボタンのイベント登録
+        [4, 5, 6, 7, 8, 9].forEach(n => {
+          document.getElementById('fig-btn' + n).addEventListener('click', () => toggleFig(n));
+          document.getElementById('ans-btn' + n).addEventListener('click', () => toggleSol(n));
+        });
+
         // ---------- 初期化 ----------
         function resizeAll() {
           const active = document.querySelector("section.active");
           if (!active) return;
-          if (active.id === "s1") {
-            P1.resize();
-            draw1();
-          } else if (active.id === "s2") {
-            P2.resize();
-            draw2();
-          } else if (active.id === "s3") {
-            P3.resize();
-            draw3();
-          }
+          const draws = {
+            s1: () => { P1.resize(); draw1(); },
+            s2: () => { P2.resize(); draw2(); },
+            s3: () => { P3.resize(); draw3(); },
+            s4: () => { P4.resize(); draw4(); },
+            s5: () => { P5.resize(); draw5(); },
+            s6: () => { P6.resize(); draw6(); },
+            s7: () => { P7.resize(); draw7(); },
+            s8: () => { P8.resize(); draw8(); },
+            s9: () => { P9.resize(); draw9(); },
+          };
+          if (draws[active.id]) draws[active.id]();
         }
         window.addEventListener("resize", resizeAll);
         resizeAll();
@@ -837,6 +1395,12 @@
         update2();
         P3.resize();
         update3();
+        P4.resize(); draw4();
+        P5.resize(); draw5();
+        P6.resize(); draw6();
+        P7.resize(); draw7();
+        P8.resize(); draw8();
+        P9.resize(); draw9();
       })();
     </script>
   </body>
