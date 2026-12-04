@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>円の方程式</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --bg: #f6f8fb;
+        --fg: #1b2d4f;
+        --muted: #5a6b85;
+        --line: #c8d5ea;
+        --axis: #3a5278;
+        --pt: #2563eb;
+        --new: #d97706;
+        --ng: #9ca3af;
+        --accent: #c8102e;
+        --card: #edf1f8;
+        --ok: #059669;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+          "Noto Sans JP", sans-serif;
+      }
+      .eq {
+        font-family: "Times New Roman", serif;
+        font-style: italic;
+        font-size: 1.15em;
+      }
+      canvas {
+        touch-action: none;
+      }
+
+      .tab {
+        width: 100%;
+        text-align: left;
+        padding: 12px 16px;
+        border-radius: 8px;
+        background: transparent;
+        cursor: pointer;
+        color: #5a6b85;
+        font-size: 0.95rem;
+        transition:
+          background 0.15s,
+          color 0.15s;
+        border: none;
+      }
+      .tab.active {
+        background: #2563eb;
+        color: #fff;
+        font-weight: 700;
+      }
+      .tab:not(.active):hover {
+        background: #edf1f8;
+        color: #1b2d4f;
+      }
+
+      section {
+        display: none;
+      }
+      section.active {
+        display: block;
+      }
+
+      /* JS 参照用（非表示） */
+      .summary {
+        display: none !important;
+      }
+      .msg {
+        display: none !important;
+      }
+
+      #sidebar {
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      #backdrop {
+        transition: opacity 0.25s ease;
+      }
+    </style>
+  </head>
+  <body
+    class="m-0 bg-[#F6F8FB] text-[#1B2D4F] h-screen overflow-hidden flex flex-col"
+  >
+    <!-- 背景オーバーレイ（サイドバー展開時） -->
+    <div
+      id="backdrop"
+      class="fixed inset-0 bg-black/40 z-30 opacity-0 pointer-events-none"
+    ></div>
+
+    <!-- 左サイドバー（常にフル幅コンテンツの上に重なる） -->
+    <aside
+      id="sidebar"
+      class="fixed top-0 left-0 h-full w-56 bg-white border-r border-[#C8D5EA] flex flex-col z-40 -translate-x-full"
+    >
+      <div class="flex items-center gap-3 px-4 h-14 border-b border-[#C8D5EA]">
+        <button
+          id="closeBtn"
+          class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-[#EDF1F8] transition-colors text-xl text-[#1B2D4F]"
+          aria-label="閉じる"
+        >
+          ☰
+        </button>
+        <span class="font-bold text-sm text-[#1B2D4F]">円の方程式</span>
+      </div>
+      <nav class="flex flex-col gap-1 px-3 pt-3">
+        <span class="text-xs text-[#5A6B85] px-2 pb-1">セクション</span>
+        <button class="tab active" data-tab="s1">① 方程式と点の集合</button>
+        <button class="tab" data-tab="s2">② 円は関数？</button>
+        <button class="tab" data-tab="s3">③ 平行移動</button>
+      </nav>
+    </aside>
+
+    <!-- メインエリア（常にフル幅） -->
+    <div class="flex flex-col h-screen">
+      <!-- ヘッダー -->
+      <header
+        class="flex items-center gap-3 px-4 h-14 border-b border-[#C8D5EA] bg-white z-10 flex-shrink-0"
+      >
+        <button
+          id="menuBtn"
+          class="text-[#1B2D4F] text-xl leading-none w-9 h-9 flex items-center justify-center rounded-lg hover:bg-[#EDF1F8] transition-colors"
+          aria-label="メニュー"
+        >
+          ☰
+        </button>
+        <h1 class="text-base lg:text-xl font-bold tracking-tight">
+          円の方程式
+        </h1>
+      </header>
+
+      <!-- コンテンツ -->
+      <main
+        class="flex-1 overflow-y-auto px-4 lg:px-8 py-6 max-w-5xl w-full mx-auto"
+      >
+        <!-- 画面1 -->
+        <section id="s1" class="active">
+          <p class="text-sm lg:text-base font-bold mb-3">
+            方程式 <span class="eq">y = x</span
+            ><sup>2</sup> を満たす点を集めると、どんな図形になるだろうか。
+          </p>
+          <div class="flex justify-center">
+            <canvas
+              id="c1"
+              class="border border-[#C8D5EA] rounded-lg bg-white shadow-sm"
+            ></canvas>
+          </div>
+          <p class="text-xs lg:text-sm text-[#5A6B85] mt-2">
+            目盛りの交点（格子点）をタップすると、その点が方程式を満たすか判定します。
+          </p>
+          <div class="flex flex-wrap gap-2 mt-3 items-center">
+            <button
+              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
+              id="plot1"
+            >
+              式を満たす点を打つ
+            </button>
+            <button
+              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
+              id="double1"
+              disabled
+            >
+              点を増やす（間に追加）
+            </button>
+            <button
+              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-white text-[#2563EB] cursor-pointer"
+              id="reset1"
+            >
+              リセット
+            </button>
+            <span class="text-xs lg:text-sm text-[#5A6B85]"
+              >点の数 <b id="count1" class="text-[#1B2D4F]">0</b>　間隔
+              <b id="step1" class="text-[#1B2D4F]">―</b></span
+            >
+          </div>
+          <!-- JS 参照用（非表示） -->
+          <div class="msg" id="msg1"></div>
+          <div class="summary" id="sum1"></div>
+        </section>
+
+        <!-- 画面2 -->
+        <section id="s2">
+          <p class="text-sm lg:text-base font-bold mb-3">
+            原点からの距離がちょうど 5 の点を集めると？
+            それは関数のグラフだろうか。
+          </p>
+          <div class="flex justify-center">
+            <canvas
+              id="c2"
+              class="border border-[#C8D5EA] rounded-lg bg-white shadow-sm"
+            ></canvas>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-3 items-center">
+            <button
+              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
+              id="plot2"
+            >
+              距離が5の格子点を打つ
+            </button>
+            <button
+              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
+              id="double2"
+              disabled
+            >
+              点を増やす（間に追加）
+            </button>
+            <button
+              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-white text-[#2563EB] cursor-pointer"
+              id="reset2"
+            >
+              リセット
+            </button>
+            <span class="text-xs lg:text-sm text-[#5A6B85]"
+              >点の数 <b id="count2" class="text-[#1B2D4F]">0</b></span
+            >
+          </div>
+          <div class="flex items-center gap-3 mt-3">
+            <span class="text-sm lg:text-base whitespace-nowrap"
+              >直線 <span class="eq">x</span> = <b id="kval">3</b></span
+            >
+            <input
+              type="range"
+              id="kslider"
+              min="-7"
+              max="7"
+              step="0.1"
+              value="3"
+              class="flex-1"
+            />
+          </div>
+          <div class="flex flex-wrap gap-4 mt-2">
+            <label
+              class="flex items-center gap-2 text-sm lg:text-base cursor-pointer"
+            >
+              <input type="checkbox" id="showLine" checked /> 縦の直線を表示
+            </label>
+            <label
+              class="flex items-center gap-2 text-sm lg:text-base cursor-pointer"
+            >
+              <input type="checkbox" id="showPara" /> 放物線
+              <span class="eq">y = x</span><sup>2</sup> と比べる
+            </label>
+          </div>
+          <p class="text-xs lg:text-sm text-[#5A6B85] mt-1">
+            グラフの上を左右にドラッグしても直線を動かせます。
+          </p>
+          <!-- JS 参照用（非表示） -->
+          <div class="msg" id="msg2"></div>
+          <div class="summary" id="sum2"></div>
+        </section>
+
+        <!-- 画面3 -->
+        <section id="s3">
+          <p class="text-sm lg:text-base font-bold mb-3">
+            円を平行移動させると、方程式はどう変わるだろうか。
+          </p>
+
+          <div class="flex justify-center">
+            <canvas
+              id="c3"
+              class="border border-[#C8D5EA] rounded-lg bg-white shadow-sm"
+            ></canvas>
+          </div>
+
+          <!-- 方程式表示（中央揃え） -->
+          <div class="mt-4 flex justify-center">
+            <div
+              class="px-6 py-4 bg-white border border-[#C8D5EA] rounded-lg text-xl lg:text-2xl font-bold"
+              style="font-family: &quot;Times New Roman&quot;, serif"
+            >
+              <span id="eq3"></span>
+            </div>
+          </div>
+
+          <!-- 中心座標 -->
+          <p class="mt-3 text-center text-sm lg:text-base text-[#5A6B85]">
+            中心: <b id="center3" class="text-[#1B2D4F]">(0, 0)</b>
+          </p>
+
+          <!-- ボタン（横一列・中央揃え） -->
+          <div class="mt-4 flex flex-wrap gap-2 justify-center">
+            <button
+              class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
+              id="xPlus3"
+            >
+              x に +1
+            </button>
+            <button
+              class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
+              id="xMinus3"
+            >
+              x に −1
+            </button>
+            <button
+              class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
+              id="yPlus3"
+            >
+              y に +1
+            </button>
+            <button
+              class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
+              id="yMinus3"
+            >
+              y に −1
+            </button>
+            <button
+              class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-white text-[#2563EB] cursor-pointer"
+              id="reset3"
+            >
+              リセット
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      (() => {
+        // サイドバー開閉
+        const sidebar = document.getElementById("sidebar");
+        const backdrop = document.getElementById("backdrop");
+        function openSidebar() {
+          sidebar.style.transform = "translateX(0)";
+          backdrop.style.opacity = "1";
+          backdrop.style.pointerEvents = "auto";
+        }
+        function closeSidebar() {
+          sidebar.style.transform = "translateX(-100%)";
+          backdrop.style.opacity = "0";
+          backdrop.style.pointerEvents = "none";
+        }
+        document
+          .getElementById("menuBtn")
+          .addEventListener("click", openSidebar);
+        document
+          .getElementById("closeBtn")
+          .addEventListener("click", closeSidebar);
+        backdrop.addEventListener("click", closeSidebar);
+
+        // ---------- 共通 ----------
+        const DPR = () => window.devicePixelRatio || 1;
+        function makePlane(canvas, xmin, xmax, ymin, ymax) {
+          const p = {
+            canvas,
+            ctx: canvas.getContext("2d"),
+            xmin,
+            xmax,
+            ymin,
+            ymax,
+            w: 0,
+            h: 0,
+          };
+          p.resize = () => {
+            const wrap = canvas.parentElement.getBoundingClientRect().width;
+            const aspect = (ymax - ymin) / (xmax - xmin);
+            const maxH = window.innerHeight * 0.62;
+            let w = Math.min(wrap, 900);
+            if (w * aspect > maxH) w = Math.max(240, maxH / aspect);
+            const h = w * aspect;
+            p.w = w;
+            p.h = h;
+            canvas.style.width = w + "px";
+            canvas.style.height = h + "px";
+            canvas.width = Math.round(w * DPR());
+            canvas.height = Math.round(h * DPR());
+            p.ctx.setTransform(DPR(), 0, 0, DPR(), 0, 0);
+          };
+          p.sx = (x) => ((x - xmin) / (xmax - xmin)) * p.w;
+          p.sy = (y) => ((ymax - y) / (ymax - ymin)) * p.h;
+          p.mx = (px) => xmin + (px / p.w) * (xmax - xmin);
+          p.my = (py) => ymax - (py / p.h) * (ymax - ymin);
+          p.unit = () => p.w / (xmax - xmin);
+          p.grid = () => {
+            const c = p.ctx;
+            c.clearRect(0, 0, p.w, p.h);
+            const u = p.unit();
+            const labelStep = u >= 26 ? 1 : 2;
+            c.lineWidth = 1;
+            c.strokeStyle = getComputedStyle(
+              document.documentElement,
+            ).getPropertyValue("--line");
+            for (let x = Math.ceil(xmin); x <= xmax; x++) {
+              c.beginPath();
+              c.moveTo(p.sx(x), 0);
+              c.lineTo(p.sx(x), p.h);
+              c.stroke();
+            }
+            for (let y = Math.ceil(ymin); y <= ymax; y++) {
+              c.beginPath();
+              c.moveTo(0, p.sy(y));
+              c.lineTo(p.w, p.sy(y));
+              c.stroke();
+            }
+            c.strokeStyle = "#4b5563";
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.moveTo(0, p.sy(0));
+            c.lineTo(p.w, p.sy(0));
+            c.stroke();
+            c.beginPath();
+            c.moveTo(p.sx(0), 0);
+            c.lineTo(p.sx(0), p.h);
+            c.stroke();
+            c.fillStyle = "#4b5563";
+            c.font = "12px sans-serif";
+            c.textAlign = "center";
+            c.textBaseline = "top";
+            for (let x = Math.ceil(xmin); x <= xmax; x++)
+              if (x !== 0 && x % labelStep === 0)
+                c.fillText(x, p.sx(x), p.sy(0) + 3);
+            c.textAlign = "right";
+            c.textBaseline = "middle";
+            for (let y = Math.ceil(ymin); y <= ymax; y++)
+              if (y !== 0 && y % labelStep === 0)
+                c.fillText(y, p.sx(0) - 4, p.sy(y));
+            c.textAlign = "right";
+            c.textBaseline = "top";
+            c.fillText("O", p.sx(0) - 4, p.sy(0) + 3);
+            c.font = "italic 14px serif";
+            c.textAlign = "right";
+            c.textBaseline = "bottom";
+            c.fillText("x", p.w - 4, p.sy(0) - 2);
+            c.textAlign = "left";
+            c.textBaseline = "top";
+            c.fillText("y", p.sx(0) + 5, 2);
+          };
+          return p;
+        }
+        function dot(c, x, y, r, color) {
+          c.beginPath();
+          c.arc(x, y, r, 0, Math.PI * 2);
+          c.fillStyle = color;
+          c.fill();
+        }
+        const fmt = (v) => {
+          const r = Math.round(v * 100) / 100;
+          return Number.isInteger(r)
+            ? String(r)
+            : r.toFixed(2).replace(/0$/, "");
+        };
+        const fmtStep = (s) => {
+          if (s >= 1) return String(s);
+          const d = Math.round(1 / s);
+          return "1/" + d;
+        };
+
+        // タブ
+        document.querySelectorAll(".tab").forEach((t) =>
+          t.addEventListener("click", () => {
+            document
+              .querySelectorAll(".tab")
+              .forEach((x) => x.classList.toggle("active", x === t));
+            document
+              .querySelectorAll("section")
+              .forEach((s) =>
+                s.classList.toggle("active", s.id === t.dataset.tab),
+              );
+            resizeAll();
+          }),
+        );
+
+        // ---------- 画面1：y = x^2 ----------
+        const P1 = makePlane(
+          document.getElementById("c1"),
+          -4.5,
+          4.5,
+          -1.5,
+          10.5,
+        );
+        const s1 = { pts: [], step: null, tests: [] };
+        const XMIN1 = -3,
+          XMAX1 = 3;
+        const msg1 = document.getElementById("msg1");
+        function draw1() {
+          P1.grid();
+          const c = P1.ctx;
+          const now = performance.now();
+          const n = s1.pts.length;
+          const r = n === 0 ? 5 : Math.max(1.8, 5.5 - Math.log2(n / 7) * 0.8);
+          for (const q of s1.pts) {
+            const isNew = now - q.born < 900;
+            dot(
+              c,
+              P1.sx(q.x),
+              P1.sy(q.x * q.x),
+              isNew ? r + 1.2 : r,
+              isNew ? "#f59e0b" : "#2563eb",
+            );
+          }
+          let anim = s1.pts.some((q) => now - q.born < 900);
+          s1.tests = s1.tests.filter((t) => t.ok || now - t.time < 1500);
+          for (const t of s1.tests) {
+            const X = P1.sx(t.x),
+              Y = P1.sy(t.y);
+            if (t.ok) {
+              c.beginPath();
+              c.arc(X, Y, 8, 0, Math.PI * 2);
+              c.strokeStyle = "#059669";
+              c.lineWidth = 2.5;
+              c.stroke();
+            } else {
+              const a = 1 - (now - t.time) / 1500;
+              c.globalAlpha = Math.max(0, a);
+              c.strokeStyle = "#dc2626";
+              c.lineWidth = 2.5;
+              c.beginPath();
+              c.moveTo(X - 6, Y - 6);
+              c.lineTo(X + 6, Y + 6);
+              c.moveTo(X + 6, Y - 6);
+              c.lineTo(X - 6, Y + 6);
+              c.stroke();
+              c.globalAlpha = 1;
+              anim = true;
+            }
+          }
+          if (anim) requestAnimationFrame(draw1);
+        }
+        function update1() {
+          document.getElementById("count1").textContent = s1.pts.length;
+          document.getElementById("step1").textContent =
+            s1.step == null ? "―" : fmtStep(s1.step);
+          document.getElementById("double1").disabled =
+            s1.step == null || s1.step <= 1 / 64;
+          document.getElementById("plot1").disabled = s1.step != null;
+          document
+            .getElementById("sum1")
+            .classList.toggle("show", s1.pts.length >= 49);
+          draw1();
+        }
+        document.getElementById("plot1").onclick = () => {
+          const now = performance.now();
+          s1.step = 1;
+          s1.pts = [];
+          for (let x = XMIN1; x <= XMAX1; x++) s1.pts.push({ x, born: now });
+          msg1.innerHTML = "x = −3, −2, …, 3 のときの点 (x, x²) を打ちました。";
+          update1();
+        };
+        document.getElementById("double1").onclick = () => {
+          const now = performance.now();
+          const h = s1.step / 2;
+          const add = [];
+          const sorted = s1.pts.slice().sort((a, b) => a.x - b.x);
+          for (let i = 0; i < sorted.length - 1; i++)
+            add.push({ x: (sorted[i].x + sorted[i + 1].x) / 2, born: now });
+          s1.pts = sorted
+            .concat(add)
+            .map((q) => (add.includes(q) ? q : { x: q.x, born: 0 }));
+          s1.step = h;
+          msg1.innerHTML = `となり合う点の<b>間</b>に、新しい点（オレンジ）を ${add.length} 個加えました。点の数 ${sorted.length} → ${s1.pts.length}`;
+          update1();
+        };
+        document.getElementById("reset1").onclick = () => {
+          s1.pts = [];
+          s1.step = null;
+          s1.tests = [];
+          msg1.textContent = "";
+          update1();
+        };
+        P1.canvas.addEventListener("pointerdown", (e) => {
+          const rect = P1.canvas.getBoundingClientRect();
+          const px = e.clientX - rect.left,
+            py = e.clientY - rect.top;
+          const gx = Math.round(P1.mx(px)),
+            gy = Math.round(P1.my(py));
+          if (
+            Math.hypot(P1.sx(gx) - px, P1.sy(gy) - py) >
+            Math.max(14, P1.unit() * 0.35)
+          ) {
+            return;
+          }
+          const ok = gy === gx * gx;
+          s1.tests = s1.tests.filter((t) => !(t.x === gx && t.y === gy));
+          s1.tests.push({ x: gx, y: gy, ok, time: performance.now() });
+          draw1();
+        });
+
+        // ---------- 画面2：距離5の点 ----------
+        const P2 = makePlane(document.getElementById("c2"), -7, 7, -7, 7);
+        const R = 5;
+        const s2 = { angles: [], k: 3 };
+        const msg2 = document.getElementById("msg2");
+        const lattice = [
+          [5, 0],
+          [4, 3],
+          [3, 4],
+          [0, 5],
+          [-3, 4],
+          [-4, 3],
+          [-5, 0],
+          [-4, -3],
+          [-3, -4],
+          [0, -5],
+          [3, -4],
+          [4, -3],
+        ];
+        function draw2() {
+          P2.grid();
+          const c = P2.ctx;
+          const now = performance.now();
+          const showPara = document.getElementById("showPara").checked;
+          const showLine = document.getElementById("showLine").checked;
+          if (showPara) {
+            c.strokeStyle = "#7c3aed";
+            c.lineWidth = 2;
+            c.beginPath();
+            let first = true;
+            for (let x = -2.7; x <= 2.7; x += 0.02) {
+              const X = P2.sx(x),
+                Y = P2.sy(x * x);
+              if (first) {
+                c.moveTo(X, Y);
+                first = false;
+              } else c.lineTo(X, Y);
+            }
+            c.stroke();
+          }
+          const n = s2.angles.length;
+          const r = n === 0 ? 5 : Math.max(1.8, 5.5 - Math.log2(n / 12) * 0.8);
+          let anim = false;
+          for (const a of s2.angles) {
+            const isNew = now - a.born < 900;
+            if (isNew) anim = true;
+            dot(
+              c,
+              P2.sx(R * Math.cos(a.t)),
+              P2.sy(R * Math.sin(a.t)),
+              isNew ? r + 1.2 : r,
+              isNew ? "#f59e0b" : "#2563eb",
+            );
+          }
+          if (showLine) {
+            const k = s2.k;
+            const X = P2.sx(k);
+            c.setLineDash([6, 5]);
+            c.strokeStyle = "#dc2626";
+            c.lineWidth = 2;
+            c.beginPath();
+            c.moveTo(X, 0);
+            c.lineTo(X, P2.h);
+            c.stroke();
+            c.setLineDash([]);
+            if (n > 0 && Math.abs(k) <= R + 1e-9) {
+              const yy = Math.sqrt(Math.max(0, R * R - k * k));
+              const ys = yy < 1e-9 ? [0] : [yy, -yy];
+              for (const y of ys) {
+                c.beginPath();
+                c.arc(X, P2.sy(y), 8, 0, Math.PI * 2);
+                c.strokeStyle = "#dc2626";
+                c.lineWidth = 2.5;
+                c.stroke();
+              }
+            }
+            if (showPara && Math.abs(k) <= 2.7) {
+              c.beginPath();
+              c.arc(X, P2.sy(k * k), 8, 0, Math.PI * 2);
+              c.strokeStyle = "#7c3aed";
+              c.lineWidth = 2.5;
+              c.stroke();
+            }
+          }
+          if (anim) requestAnimationFrame(draw2);
+        }
+        function update2() {
+          document.getElementById("count2").textContent = s2.angles.length;
+          document.getElementById("plot2").disabled = s2.angles.length > 0;
+          document.getElementById("double2").disabled =
+            s2.angles.length === 0 || s2.angles.length >= 384;
+          document.getElementById("kval").textContent = fmt(s2.k);
+          document
+            .getElementById("sum2")
+            .classList.toggle("show", s2.angles.length >= 48);
+          draw2();
+        }
+        document.getElementById("plot2").onclick = () => {
+          const now = performance.now();
+          s2.angles = lattice.map(([x, y]) => ({
+            t: Math.atan2(y, x),
+            born: now,
+          }));
+          update2();
+        };
+        document.getElementById("double2").onclick = () => {
+          const now = performance.now();
+          const sorted = s2.angles
+            .map((a) => ({ t: (a.t + 2 * Math.PI) % (2 * Math.PI), born: 0 }))
+            .sort((a, b) => a.t - b.t);
+          const add = [];
+          for (let i = 0; i < sorted.length; i++) {
+            const a = sorted[i].t,
+              b =
+                i + 1 < sorted.length
+                  ? sorted[i + 1].t
+                  : sorted[0].t + 2 * Math.PI;
+            add.push({ t: (a + b) / 2, born: now });
+          }
+          s2.angles = sorted.concat(add);
+          update2();
+        };
+        document.getElementById("reset2").onclick = () => {
+          s2.angles = [];
+          update2();
+        };
+        const slider = document.getElementById("kslider");
+        slider.addEventListener("input", () => {
+          s2.k = parseFloat(slider.value);
+          update2();
+        });
+        ["showLine", "showPara"].forEach((id) =>
+          document.getElementById(id).addEventListener("change", update2),
+        );
+        let dragging = false;
+        function setKFromEvent(e) {
+          const rect = P2.canvas.getBoundingClientRect();
+          let k = P2.mx(e.clientX - rect.left);
+          k = Math.max(-7, Math.min(7, Math.round(k * 10) / 10));
+          if (Math.abs(k - Math.round(k)) < 0.15) k = Math.round(k);
+          s2.k = k;
+          slider.value = k;
+          update2();
+        }
+        P2.canvas.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          P2.canvas.setPointerCapture(e.pointerId);
+          setKFromEvent(e);
+        });
+        P2.canvas.addEventListener("pointermove", (e) => {
+          if (dragging) setKFromEvent(e);
+        });
+        P2.canvas.addEventListener("pointerup", () => {
+          dragging = false;
+        });
+
+        // ---------- 画面3：平行移動 ----------
+        const P3 = makePlane(document.getElementById("c3"), -10, 10, -10, 10);
+        const s3 = { a: 0, b: 0 };
+        const R3 = 5;
+
+        function fmtTerm(v) {
+          if (v === 0) return "x";
+          if (v > 0) return `(x − ${v})`;
+          return `(x + ${Math.abs(v)})`;
+        }
+        function fmtTermY(v) {
+          if (v === 0) return "y";
+          if (v > 0) return `(y − ${v})`;
+          return `(y + ${Math.abs(v)})`;
+        }
+
+        function updateEq3() {
+          const { a, b } = s3;
+          // 常に (x-a)²+(y-b)²=25 形式で表示
+          const xTerm = a === 0 ? "(x − 0)" : fmtTerm(a);
+          const yTerm = b === 0 ? "(y − 0)" : fmtTermY(b);
+          document.getElementById("eq3").textContent =
+            `${xTerm}² + ${yTerm}² = 25`;
+          document.getElementById("center3").textContent = `(${a}, ${b})`;
+        }
+
+        function draw3() {
+          P3.grid();
+          const c = P3.ctx;
+          const { a, b } = s3;
+          const cx = P3.sx(a),
+            cy = P3.sy(b);
+          const r = P3.unit() * R3;
+
+          // 円を描画
+          c.beginPath();
+          c.arc(cx, cy, r, 0, Math.PI * 2);
+          c.strokeStyle = "#2563EB";
+          c.lineWidth = 2.5;
+          c.stroke();
+
+          // 中心点
+          c.beginPath();
+          c.arc(cx, cy, 5, 0, Math.PI * 2);
+          c.fillStyle = "#2563EB";
+          c.fill();
+
+          // 中心座標ラベル
+          c.fillStyle = "#1B2D4F";
+          c.font = "13px sans-serif";
+          c.textAlign = "left";
+          c.textBaseline = "bottom";
+          c.fillText(`(${a}, ${b})`, cx + 7, cy - 4);
+        }
+
+        function update3() {
+          updateEq3();
+          draw3();
+        }
+
+        document.getElementById("xPlus3").onclick = () => {
+          s3.a += 1;
+          update3();
+        };
+        document.getElementById("xMinus3").onclick = () => {
+          s3.a -= 1;
+          update3();
+        };
+        document.getElementById("yPlus3").onclick = () => {
+          s3.b += 1;
+          update3();
+        };
+        document.getElementById("yMinus3").onclick = () => {
+          s3.b -= 1;
+          update3();
+        };
+        document.getElementById("reset3").onclick = () => {
+          s3.a = 0;
+          s3.b = 0;
+          update3();
+        };
+
+        // ---------- 初期化 ----------
+        function resizeAll() {
+          const active = document.querySelector("section.active");
+          if (!active) return;
+          if (active.id === "s1") {
+            P1.resize();
+            draw1();
+          } else if (active.id === "s2") {
+            P2.resize();
+            draw2();
+          } else if (active.id === "s3") {
+            P3.resize();
+            draw3();
+          }
+        }
+        window.addEventListener("resize", resizeAll);
+        resizeAll();
+        update1();
+        update2();
+        P3.resize();
+        update3();
+      })();
+    </script>
+  </body>
+</html>
