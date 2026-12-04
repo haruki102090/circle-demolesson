@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       :root {
-        --bg: #f6f8fb;
+        --bg: #f7f6f4;
         --fg: #1b2d4f;
         --muted: #5a6b85;
         --line: #c8d5ea;
@@ -105,7 +105,7 @@
     </style>
   </head>
   <body
-    class="m-0 bg-[#F6F8FB] text-[#1B2D4F] h-screen overflow-hidden flex flex-col"
+    class="m-0 bg-[#F7F6F4] text-[#1B2D4F] h-screen overflow-hidden flex flex-col"
   >
     <!-- 背景オーバーレイ（サイドバー展開時） -->
     <div
@@ -169,180 +169,111 @@
       >
         <!-- 画面1 -->
         <section id="s1" class="active">
-          <p class="text-sm lg:text-base font-bold mb-3">
-            方程式 <span class="eq">y = x</span
-            ><sup>2</sup> を満たす点を集めると、どんな図形になるだろうか。
-          </p>
-          <div class="flex justify-center">
-            <canvas
-              id="c1"
-              class="border border-[#C8D5EA] rounded-lg bg-white shadow-sm"
-            ></canvas>
+          <div class="bg-white rounded-2xl shadow-md border border-[#E2E8F3] overflow-hidden">
+            <div class="bg-gradient-to-r from-[#FFFBEB] to-[#EEF2FF] border-b border-[#E2E8F3] px-6 py-4 flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#2563EB] text-white text-sm font-bold flex items-center justify-center">①</span>
+              <div>
+                <h2 class="font-bold text-[#1B2D4F] text-base lg:text-lg">方程式と点の集合</h2>
+                <p class="text-sm text-[#5A6B85] mt-0.5"><span class="eq">y = x²</span> を満たす点を集めると、どんな形になる？　ボタンを押すたびに点が増えていきます。</p>
+              </div>
+            </div>
+            <div class="px-6 py-5">
+              <div class="flex justify-center mb-3">
+                <canvas id="c1" class="border border-[#C8D5EA] rounded-xl bg-white shadow-sm"></canvas>
+              </div>
+              <p class="text-xs lg:text-sm text-[#5A6B85] mb-4">
+                目盛りの交点（格子点）をタップすると、その点が方程式を満たすか判定します。
+              </p>
+              <div class="flex flex-wrap gap-3 items-center">
+                <button class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm" id="plot1">
+                  式を満たす点を打つ
+                </button>
+                <button class="py-2.5 px-5 text-sm lg:text-base rounded-xl border-2 border-[#C8D5EA] text-[#5A6B85] bg-white font-semibold cursor-pointer hover:bg-[#F6F8FB] transition-colors" id="reset1">
+                  リセット
+                </button>
+                <span class="text-xs lg:text-sm text-[#5A6B85]">点の数 <b id="count1" class="text-[#1B2D4F]">0</b>　間隔 <b id="step1" class="text-[#1B2D4F]">―</b></span>
+              </div>
+              <div class="msg" id="msg1"></div>
+              <div class="summary" id="sum1"></div>
+            </div>
           </div>
-          <p class="text-xs lg:text-sm text-[#5A6B85] mt-2">
-            目盛りの交点（格子点）をタップすると、その点が方程式を満たすか判定します。
-          </p>
-          <div class="flex flex-wrap gap-2 mt-3 items-center">
-            <button
-              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
-              id="plot1"
-            >
-              式を満たす点を打つ
-            </button>
-            <button
-              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
-              id="double1"
-              disabled
-            >
-              点を増やす（間に追加）
-            </button>
-            <button
-              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-white text-[#2563EB] cursor-pointer"
-              id="reset1"
-            >
-              リセット
-            </button>
-            <span class="text-xs lg:text-sm text-[#5A6B85]"
-              >点の数 <b id="count1" class="text-[#1B2D4F]">0</b>　間隔
-              <b id="step1" class="text-[#1B2D4F]">―</b></span
-            >
-          </div>
-          <!-- JS 参照用（非表示） -->
-          <div class="msg" id="msg1"></div>
-          <div class="summary" id="sum1"></div>
         </section>
 
         <!-- 画面2 -->
         <section id="s2">
-          <p class="text-sm lg:text-base font-bold mb-3">
-            原点からの距離がちょうど 5 の点を集めると？
-            それは関数のグラフだろうか。
-          </p>
-          <div class="flex justify-center">
-            <canvas
-              id="c2"
-              class="border border-[#C8D5EA] rounded-lg bg-white shadow-sm"
-            ></canvas>
+          <div class="bg-white rounded-2xl shadow-md border border-[#E2E8F3] overflow-hidden">
+            <div class="bg-gradient-to-r from-[#F0FAFA] to-[#EEF2FF] border-b border-[#E2E8F3] px-6 py-4 flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#2563EB] text-white text-sm font-bold flex items-center justify-center">②</span>
+              <div>
+                <h2 class="font-bold text-[#1B2D4F] text-base lg:text-lg">円は関数？</h2>
+                <p class="text-sm text-[#5A6B85] mt-0.5">原点から距離がちょうど 5 の点を集めると円になる。でも、これって「関数」のグラフ？</p>
+              </div>
+            </div>
+            <div class="px-6 py-5">
+              <div class="flex justify-center mb-3">
+                <canvas id="c2" class="border border-[#C8D5EA] rounded-xl bg-white shadow-sm"></canvas>
+              </div>
+              <div class="flex flex-wrap gap-3 items-center mb-4">
+                <button class="flex items-center gap-2 py-2.5 px-5 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm" id="plot2">
+                  原点から距離が5の点を打つ
+                </button>
+                <button class="py-2.5 px-5 text-sm lg:text-base rounded-xl border-2 border-[#C8D5EA] text-[#5A6B85] bg-white font-semibold cursor-pointer hover:bg-[#F6F8FB] transition-colors" id="reset2">
+                  リセット
+                </button>
+                <span class="text-xs lg:text-sm text-[#5A6B85]">点の数 <b id="count2" class="text-[#1B2D4F]">0</b></span>
+              </div>
+              <div class="flex items-center gap-3 mb-2">
+                <span class="text-sm lg:text-base whitespace-nowrap">直線 <span class="eq">x</span> = <b id="kval">3</b></span>
+                <input type="range" id="kslider" min="-7" max="7" step="0.1" value="3" class="flex-1" />
+              </div>
+              <div class="flex flex-wrap gap-4">
+                <label class="flex items-center gap-2 text-sm lg:text-base cursor-pointer">
+                  <input type="checkbox" id="showLine" checked /> 縦の直線を表示
+                </label>
+                <label class="flex items-center gap-2 text-sm lg:text-base cursor-pointer">
+                  <input type="checkbox" id="showPara" /> 放物線 <span class="eq">y = x</span><sup>2</sup> と比べる
+                </label>
+              </div>
+              <p class="text-xs lg:text-sm text-[#5A6B85] mt-1">グラフの上を左右にドラッグしても直線を動かせます。</p>
+              <div class="msg" id="msg2"></div>
+              <div class="summary" id="sum2"></div>
+            </div>
           </div>
-          <div class="flex flex-wrap gap-2 mt-3 items-center">
-            <button
-              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
-              id="plot2"
-            >
-              距離が5の格子点を打つ
-            </button>
-            <button
-              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
-              id="double2"
-              disabled
-            >
-              点を増やす（間に追加）
-            </button>
-            <button
-              class="py-2.5 px-4 lg:py-3 lg:px-5 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-white text-[#2563EB] cursor-pointer"
-              id="reset2"
-            >
-              リセット
-            </button>
-            <span class="text-xs lg:text-sm text-[#5A6B85]"
-              >点の数 <b id="count2" class="text-[#1B2D4F]">0</b></span
-            >
-          </div>
-          <div class="flex items-center gap-3 mt-3">
-            <span class="text-sm lg:text-base whitespace-nowrap"
-              >直線 <span class="eq">x</span> = <b id="kval">3</b></span
-            >
-            <input
-              type="range"
-              id="kslider"
-              min="-7"
-              max="7"
-              step="0.1"
-              value="3"
-              class="flex-1"
-            />
-          </div>
-          <div class="flex flex-wrap gap-4 mt-2">
-            <label
-              class="flex items-center gap-2 text-sm lg:text-base cursor-pointer"
-            >
-              <input type="checkbox" id="showLine" checked /> 縦の直線を表示
-            </label>
-            <label
-              class="flex items-center gap-2 text-sm lg:text-base cursor-pointer"
-            >
-              <input type="checkbox" id="showPara" /> 放物線
-              <span class="eq">y = x</span><sup>2</sup> と比べる
-            </label>
-          </div>
-          <p class="text-xs lg:text-sm text-[#5A6B85] mt-1">
-            グラフの上を左右にドラッグしても直線を動かせます。
-          </p>
-          <!-- JS 参照用（非表示） -->
-          <div class="msg" id="msg2"></div>
-          <div class="summary" id="sum2"></div>
         </section>
 
         <!-- 画面3 -->
         <section id="s3">
-          <p class="text-sm lg:text-base font-bold mb-3">
-            円を平行移動させると、方程式はどう変わるだろうか。
-          </p>
-
-          <div class="flex justify-center">
-            <canvas
-              id="c3"
-              class="border border-[#C8D5EA] rounded-lg bg-white shadow-sm"
-            ></canvas>
-          </div>
-
-          <!-- 方程式表示（中央揃え） -->
-          <div class="mt-4 flex justify-center">
-            <div
-              class="px-6 py-4 bg-white border border-[#C8D5EA] rounded-lg text-xl lg:text-2xl font-bold"
-              style="font-family: &quot;Times New Roman&quot;, serif"
-            >
-              <span id="eq3"></span>
+          <div class="bg-white rounded-2xl shadow-md border border-[#E2E8F3] overflow-hidden">
+            <div class="bg-gradient-to-r from-[#F0FDF4] to-[#EEF2FF] border-b border-[#E2E8F3] px-6 py-4 flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-[#2563EB] text-white text-sm font-bold flex items-center justify-center">③</span>
+              <div>
+                <h2 class="font-bold text-[#1B2D4F] text-base lg:text-lg">平行移動</h2>
+                <p class="text-sm text-[#5A6B85] mt-0.5">円を上下左右に動かすと、方程式はどう変化する？　ボタンを押して確かめよう。</p>
+              </div>
             </div>
-          </div>
-
-          <!-- 中心座標 -->
-          <p class="mt-3 text-center text-sm lg:text-base text-[#5A6B85]">
-            中心: <b id="center3" class="text-[#1B2D4F]">(0, 0)</b>
-          </p>
-
-          <!-- ボタン（横一列・中央揃え） -->
-          <div class="mt-4 flex flex-wrap gap-2 justify-center">
-            <button
-              class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
-              id="xPlus3"
-            >
-              x に +1
-            </button>
-            <button
-              class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
-              id="xMinus3"
-            >
-              x に −1
-            </button>
-            <button
-              class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
-              id="yPlus3"
-            >
-              y に +1
-            </button>
-            <button
-              class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-[#2563EB] text-white cursor-pointer"
-              id="yMinus3"
-            >
-              y に −1
-            </button>
-            <button
-              class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-lg border border-[#2563EB] bg-white text-[#2563EB] cursor-pointer"
-              id="reset3"
-            >
-              リセット
-            </button>
+            <div class="px-6 py-5">
+              <div class="flex justify-center mb-4">
+                <canvas id="c3" class="border border-[#C8D5EA] rounded-xl bg-white shadow-sm"></canvas>
+              </div>
+              <!-- 方程式表示 -->
+              <div class="flex justify-center mb-3">
+                <div class="px-6 py-3 bg-[#F8FAFF] border border-[#C8D5EA] rounded-xl text-xl lg:text-2xl font-bold shadow-sm" style="font-family: 'Times New Roman', serif">
+                  <span id="eq3"></span>
+                </div>
+              </div>
+              <!-- 中心座標 -->
+              <p class="text-center text-sm lg:text-base text-[#5A6B85] mb-4">
+                中心: <b id="center3" class="text-[#1B2D4F]">(0, 0)</b>
+              </p>
+              <!-- ボタン -->
+              <div class="flex flex-wrap gap-2 justify-center">
+                <button class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm" id="xPlus3">x に +1</button>
+                <button class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm" id="xMinus3">x に −1</button>
+                <button class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm" id="yPlus3">y に +1</button>
+                <button class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-xl bg-[#2563EB] text-white font-semibold cursor-pointer hover:bg-[#1D4ED8] transition-colors shadow-sm" id="yMinus3">y に −1</button>
+                <button class="py-2.5 px-5 lg:py-3 lg:px-6 text-sm lg:text-base rounded-xl border-2 border-[#C8D5EA] text-[#5A6B85] bg-white font-semibold cursor-pointer hover:bg-[#F6F8FB] transition-colors" id="reset3">リセット</button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -790,9 +721,17 @@
           document.getElementById("count1").textContent = s1.pts.length;
           document.getElementById("step1").textContent =
             s1.step == null ? "―" : fmtStep(s1.step);
-          document.getElementById("double1").disabled =
-            s1.step == null || s1.step <= 1 / 64;
-          document.getElementById("plot1").disabled = s1.step != null;
+          const btn1 = document.getElementById("plot1");
+          if (s1.step == null) {
+            btn1.textContent = "式を満たす点を打つ";
+            btn1.disabled = false;
+          } else if (s1.step <= 1 / 64) {
+            btn1.textContent = "これ以上は増やせない";
+            btn1.disabled = true;
+          } else {
+            btn1.textContent = "点を増やす";
+            btn1.disabled = false;
+          }
           document
             .getElementById("sum1")
             .classList.toggle("show", s1.pts.length >= 49);
@@ -800,24 +739,21 @@
         }
         document.getElementById("plot1").onclick = () => {
           const now = performance.now();
-          s1.step = 1;
-          s1.pts = [];
-          for (let x = XMIN1; x <= XMAX1; x++) s1.pts.push({ x, born: now });
-          msg1.innerHTML = "x = −3, −2, …, 3 のときの点 (x, x²) を打ちました。";
-          update1();
-        };
-        document.getElementById("double1").onclick = () => {
-          const now = performance.now();
-          const h = s1.step / 2;
-          const add = [];
-          const sorted = s1.pts.slice().sort((a, b) => a.x - b.x);
-          for (let i = 0; i < sorted.length - 1; i++)
-            add.push({ x: (sorted[i].x + sorted[i + 1].x) / 2, born: now });
-          s1.pts = sorted
-            .concat(add)
-            .map((q) => (add.includes(q) ? q : { x: q.x, born: 0 }));
-          s1.step = h;
-          msg1.innerHTML = `となり合う点の<b>間</b>に、新しい点（オレンジ）を ${add.length} 個加えました。点の数 ${sorted.length} → ${s1.pts.length}`;
+          if (s1.step == null) {
+            s1.step = 1;
+            s1.pts = [];
+            for (let x = XMIN1; x <= XMAX1; x++) s1.pts.push({ x, born: now });
+          } else {
+            const h = s1.step / 2;
+            const add = [];
+            const sorted = s1.pts.slice().sort((a, b) => a.x - b.x);
+            for (let i = 0; i < sorted.length - 1; i++)
+              add.push({ x: (sorted[i].x + sorted[i + 1].x) / 2, born: now });
+            s1.pts = sorted
+              .concat(add)
+              .map((q) => (add.includes(q) ? q : { x: q.x, born: 0 }));
+            s1.step = h;
+          }
           update1();
         };
         document.getElementById("reset1").onclick = () => {
@@ -933,9 +869,17 @@
         }
         function update2() {
           document.getElementById("count2").textContent = s2.angles.length;
-          document.getElementById("plot2").disabled = s2.angles.length > 0;
-          document.getElementById("double2").disabled =
-            s2.angles.length === 0 || s2.angles.length >= 384;
+          const btn2 = document.getElementById("plot2");
+          if (s2.angles.length === 0) {
+            btn2.textContent = "原点から距離が5の点を打つ";
+            btn2.disabled = false;
+          } else if (s2.angles.length >= 384) {
+            btn2.textContent = "これ以上は増やせない";
+            btn2.disabled = true;
+          } else {
+            btn2.textContent = "点を増やす";
+            btn2.disabled = false;
+          }
           document.getElementById("kval").textContent = fmt(s2.k);
           document
             .getElementById("sum2")
@@ -944,27 +888,20 @@
         }
         document.getElementById("plot2").onclick = () => {
           const now = performance.now();
-          s2.angles = lattice.map(([x, y]) => ({
-            t: Math.atan2(y, x),
-            born: now,
-          }));
-          update2();
-        };
-        document.getElementById("double2").onclick = () => {
-          const now = performance.now();
-          const sorted = s2.angles
-            .map((a) => ({ t: (a.t + 2 * Math.PI) % (2 * Math.PI), born: 0 }))
-            .sort((a, b) => a.t - b.t);
-          const add = [];
-          for (let i = 0; i < sorted.length; i++) {
-            const a = sorted[i].t,
-              b =
-                i + 1 < sorted.length
-                  ? sorted[i + 1].t
-                  : sorted[0].t + 2 * Math.PI;
-            add.push({ t: (a + b) / 2, born: now });
+          if (s2.angles.length === 0) {
+            s2.angles = lattice.map(([x, y]) => ({ t: Math.atan2(y, x), born: now }));
+          } else {
+            const sorted = s2.angles
+              .map((a) => ({ t: (a.t + 2 * Math.PI) % (2 * Math.PI), born: 0 }))
+              .sort((a, b) => a.t - b.t);
+            const add = [];
+            for (let i = 0; i < sorted.length; i++) {
+              const a = sorted[i].t,
+                b = i + 1 < sorted.length ? sorted[i + 1].t : sorted[0].t + 2 * Math.PI;
+              add.push({ t: (a + b) / 2, born: now });
+            }
+            s2.angles = sorted.concat(add);
           }
-          s2.angles = sorted.concat(add);
           update2();
         };
         document.getElementById("reset2").onclick = () => {
